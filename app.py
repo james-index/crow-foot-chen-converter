@@ -9,7 +9,7 @@ import html
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="Crow's Foot to Chen Converter",
+    page_title="Crow's Foot / UML Class to Chen Converter",
     page_icon="◇",
     layout="wide"
 )
@@ -144,7 +144,7 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.title("Crow's Foot to Chen Converter")
+st.title("Crow's Foot / UML Class to Chen Converter")
 
 st.markdown(
     '<div class="subtitle">'
@@ -160,7 +160,7 @@ st.divider()
 # ENTITY INPUT
 # --------------------------------------------------
 
-st.header("Entities")
+st.header("Crow's Foot / UML Class Input")
 
 col1, col2 = st.columns(2)
 
