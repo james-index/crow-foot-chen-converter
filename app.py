@@ -14,6 +14,7 @@ st.set_page_config(
     layout="wide"
 )
 
+
 # --------------------------------------------------
 # CUSTOM CSS
 # --------------------------------------------------
@@ -95,8 +96,48 @@ div[data-testid="stSelectbox"] div[data-baseweb="select"] svg {
     color: #101827;
 }
 
+/* Responsive Graphviz diagram */
+
+div[data-testid="stGraphvizChart"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto;
+}
+
+div[data-testid="stGraphvizChart"] svg {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+}
+
+/* Readable success notification */
+
+div[data-testid="stAlert"] {
+    background-color: #172436 !important;
+    border: 1px solid #55D6BE !important;
+}
+
+div[data-testid="stAlert"] p {
+    color: #F0F6FC !important;
+}
+
 hr {
     border-color: #35516A;
+}
+
+/* Smaller screens */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 2rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem !important;
+    }
 }
 
 </style>
@@ -372,11 +413,7 @@ if st.button("Generate Chen Diagram"):
                 fillcolor="#263D50"
             )
 
-            # --------------------------------------------------
-            # RELATIONSHIP CONNECTIONS AND CARDINALITY
-            # --------------------------------------------------
-
-            # Entity 1 end
+            # Relationship connections and cardinality
 
             diagram.edge(
                 "E1",
@@ -386,8 +423,6 @@ if st.button("Generate Chen Diagram"):
                 arrowhead="none"
             )
 
-            # Entity 2 end
-
             diagram.edge(
                 "R",
                 "E2",
@@ -396,9 +431,7 @@ if st.button("Generate Chen Diagram"):
                 arrowtail="none"
             )
 
-            # --------------------------------------------------
-            # ATTRIBUTE POSITIONING
-            # --------------------------------------------------
+            # Attribute positioning
 
             def add_attributes(
                 entity_id,
@@ -464,9 +497,7 @@ if st.button("Generate Chen Diagram"):
                 7
             )
 
-            # --------------------------------------------------
-            # DISPLAY DIAGRAM
-            # --------------------------------------------------
+            # Display diagram
 
             st.divider()
 
