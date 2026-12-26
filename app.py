@@ -178,9 +178,18 @@ with col1:
         "STU_LNAME, STU_FNAME, STU_INITIAL, STU_EMAIL, STU_PHONE"
     )
 
+    st.caption(
+        "Example: ID, NAME, EMAIL"
+    )
+
     primary_key_one = st.text_input(
         "Primary key attribute",
         "STU_LNAME"
+    )
+
+    st.caption(
+        "Enter one attribute exactly as it appears above. "
+        "Capitalisation does not matter."
     )
 
 
@@ -198,9 +207,18 @@ with col2:
         "CRS_CODE, CRS_NAME, CRS_CREDITS"
     )
 
+    st.caption(
+        "Example: CODE, TITLE, CREDITS"
+    )
+
     primary_key_two = st.text_input(
         "Primary key attribute",
         "CRS_CODE"
+    )
+
+    st.caption(
+        "Enter one attribute exactly as it appears above. "
+        "Capitalisation does not matter."
     )
 
 
@@ -287,18 +305,47 @@ if st.button("Generate Chen Diagram"):
         pk_one = primary_key_one.strip()
         pk_two = primary_key_two.strip()
 
-        # Validate primary keys
+        # Case-insensitive primary-key validation
 
-        if pk_one and pk_one not in attributes_one_list:
+        attributes_one_normalized = [
+            item.casefold()
+            for item in attributes_one_list
+        ]
+
+        attributes_two_normalized = [
+            item.casefold()
+            for item in attributes_two_list
+        ]
+
+        pk_one_normalized = pk_one.casefold()
+        pk_two_normalized = pk_two.casefold()
+
+        if not pk_one:
 
             st.error(
-                "Entity 1 primary key must appear in its attributes."
+                f"Please enter a primary key for {entity_one.upper()}."
             )
 
-        elif pk_two and pk_two not in attributes_two_list:
+        elif pk_one_normalized not in attributes_one_normalized:
 
             st.error(
-                "Entity 2 primary key must appear in its attributes."
+                f"Primary key '{pk_one}' was not found in the attributes "
+                f"for {entity_one.upper()}. Check the spelling or add "
+                f"'{pk_one}' to the attributes list."
+            )
+
+        elif not pk_two:
+
+            st.error(
+                f"Please enter a primary key for {entity_two.upper()}."
+            )
+
+        elif pk_two_normalized not in attributes_two_normalized:
+
+            st.error(
+                f"Primary key '{pk_two}' was not found in the attributes "
+                f"for {entity_two.upper()}. Check the spelling or add "
+                f"'{pk_two}' to the attributes list."
             )
 
         else:
@@ -446,7 +493,7 @@ if st.button("Generate Chen Diagram"):
 
                     node_id = f"{entity_id}_A{i}"
 
-                    if attribute == primary_key:
+                    if attribute.casefold() == primary_key.casefold():
 
                         label = (
                             f"<<U>{html.escape(attribute)}</U>>"
@@ -498,7 +545,37 @@ if st.button("Generate Chen Diagram"):
                 width="stretch"
             )
 
-            # Custom success notification
+            # --------------------------------------------------
+            # DIAGRAM LEGEND
+            # --------------------------------------------------
+
+            st.subheader("Diagram legend")
+
+            legend_col1, legend_col2 = st.columns(2)
+
+            with legend_col1:
+
+                st.markdown("""
+                **Rectangle** — Entity
+
+                **Diamond** — Relationship
+
+                **Oval** — Attribute
+                """)
+
+            with legend_col2:
+
+                st.markdown("""
+                **Underlined attribute** — Primary key
+
+                **Circle** — Optional participation
+
+                **Crow's foot** — Multiple instances
+                """)
+
+            # --------------------------------------------------
+            # SUCCESS NOTIFICATION
+            # --------------------------------------------------
 
             st.markdown("""
             <div style="
@@ -514,7 +591,9 @@ if st.button("Generate Chen Diagram"):
             </div>
             """, unsafe_allow_html=True)
 
-            # Relationship summary
+            # --------------------------------------------------
+            # RELATIONSHIP SUMMARY
+            # --------------------------------------------------
 
             st.subheader("Relationship summary")
 
