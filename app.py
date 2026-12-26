@@ -96,21 +96,6 @@ div[data-testid="stSelectbox"] div[data-baseweb="select"] svg {
     color: #101827;
 }
 
-/* Responsive diagram container */
-
-div[data-testid="stGraphvizChart"] {
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: auto !important;
-}
-
-div[data-testid="stGraphvizChart"] svg {
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    max-width: 100% !important;
-}
-
 hr {
     border-color: #35516A;
 }
@@ -118,6 +103,7 @@ hr {
 /* Mobile layout */
 
 @media (max-width: 768px) {
+
     .block-container {
         padding-top: 2rem;
         padding-left: 1rem;
@@ -127,6 +113,7 @@ hr {
     h1 {
         font-size: 2rem !important;
     }
+
 }
 
 </style>
@@ -432,7 +419,7 @@ if st.button("Generate Chen Diagram"):
                 "E2",
                 entity_two.upper(),
                 shape="box",
-                pos="7,0!",
+                pos="6,0!",
                 width="1.6",
                 height="0.65"
             )
@@ -443,7 +430,7 @@ if st.button("Generate Chen Diagram"):
                 "R",
                 relationship_name.upper(),
                 shape="diamond",
-                pos="3.5,0!",
+                pos="3,0!",
                 width="1.6",
                 height="0.9",
                 fillcolor="#263D50"
@@ -481,7 +468,7 @@ if st.button("Generate Chen Diagram"):
                 if total == 0:
                     return
 
-                radius = max(2.0, total * 0.35)
+                radius = max(2.4, total * 0.4)
 
                 for i, attribute in enumerate(attributes):
 
@@ -529,8 +516,9 @@ if st.button("Generate Chen Diagram"):
                 "E2",
                 attributes_two_list,
                 pk_two,
-                7
+                6
             )
+
 
             # --------------------------------------------------
             # DISPLAY DIAGRAM
@@ -540,10 +528,13 @@ if st.button("Generate Chen Diagram"):
 
             st.header("Generated Chen Diagram")
 
+            # Original Streamlit Graphviz renderer
+
             st.graphviz_chart(
                 diagram.source,
                 width="stretch"
             )
+
 
             # --------------------------------------------------
             # DIAGRAM LEGEND
@@ -573,6 +564,7 @@ if st.button("Generate Chen Diagram"):
                 **Crow's foot** — Multiple instances
                 """)
 
+
             # --------------------------------------------------
             # SUCCESS NOTIFICATION
             # --------------------------------------------------
@@ -590,6 +582,7 @@ if st.button("Generate Chen Diagram"):
                 Chen diagram generated successfully.
             </div>
             """, unsafe_allow_html=True)
+
 
             # --------------------------------------------------
             # RELATIONSHIP SUMMARY
