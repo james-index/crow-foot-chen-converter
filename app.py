@@ -14,6 +14,7 @@ st.set_page_config(
     layout="wide"
 )
 
+
 # --------------------------------------------------
 # CUSTOM CSS
 # --------------------------------------------------
@@ -110,17 +111,6 @@ div[data-testid="stGraphvizChart"] svg {
     max-width: 100% !important;
 }
 
-/* Success notification */
-
-div[data-testid="stAlert"] {
-    background-color: #172436 !important;
-    border: 1px solid #55D6BE !important;
-}
-
-div[data-testid="stAlert"] p {
-    color: #F0F6FC !important;
-}
-
 hr {
     border-color: #35516A;
 }
@@ -141,6 +131,7 @@ hr {
 
 </style>
 """, unsafe_allow_html=True)
+
 
 # --------------------------------------------------
 # HEADER
@@ -164,6 +155,7 @@ st.markdown(
 
 st.divider()
 
+
 # --------------------------------------------------
 # ENTITY INPUT
 # --------------------------------------------------
@@ -173,6 +165,7 @@ st.header("Entities")
 col1, col2 = st.columns(2)
 
 with col1:
+
     st.subheader("Entity 1")
 
     entity_one = st.text_input(
@@ -190,7 +183,9 @@ with col1:
         "STU_LNAME"
     )
 
+
 with col2:
+
     st.subheader("Entity 2")
 
     entity_two = st.text_input(
@@ -208,7 +203,9 @@ with col2:
         "CRS_CODE"
     )
 
+
 st.divider()
+
 
 # --------------------------------------------------
 # RELATIONSHIP INPUT
@@ -233,6 +230,7 @@ st.subheader("Participation and cardinality")
 col1, col2 = st.columns(2)
 
 with col1:
+
     st.markdown("**At Entity 1 end**")
 
     entity_one_cardinality = st.selectbox(
@@ -242,6 +240,7 @@ with col1:
     )
 
 with col2:
+
     st.markdown("**At Entity 2 end**")
 
     entity_two_cardinality = st.selectbox(
@@ -250,6 +249,7 @@ with col2:
         index=2
     )
 
+
 # --------------------------------------------------
 # GENERATE CHEN DIAGRAM
 # --------------------------------------------------
@@ -257,15 +257,20 @@ with col2:
 if st.button("Generate Chen Diagram"):
 
     if not entity_one.strip() or not entity_two.strip():
+
         st.error("Please enter both entity names.")
 
     elif entity_one.strip().upper() == entity_two.strip().upper():
+
         st.error("Please enter two different entity names.")
 
     elif not relationship_name.strip():
+
         st.error("Please enter a relationship description.")
 
     else:
+
+        # Process attributes
 
         attributes_one_list = [
             item.strip()
@@ -282,17 +287,23 @@ if st.button("Generate Chen Diagram"):
         pk_one = primary_key_one.strip()
         pk_two = primary_key_two.strip()
 
+        # Validate primary keys
+
         if pk_one and pk_one not in attributes_one_list:
+
             st.error(
                 "Entity 1 primary key must appear in its attributes."
             )
 
         elif pk_two and pk_two not in attributes_two_list:
+
             st.error(
                 "Entity 2 primary key must appear in its attributes."
             )
 
         else:
+
+            # Get cardinality values
 
             left_card = participation_options[
                 entity_one_cardinality
@@ -301,6 +312,8 @@ if st.button("Generate Chen Diagram"):
             right_card = participation_options[
                 entity_two_cardinality
             ]
+
+            # Graphviz cardinality shapes
 
             cardinality_shapes = {
                 "0..1": "odottee",
@@ -311,6 +324,8 @@ if st.button("Generate Chen Diagram"):
 
             left_shape = cardinality_shapes[left_card]
             right_shape = cardinality_shapes[right_card]
+
+            # Create diagram
 
             diagram = Digraph(
                 "G",
@@ -355,7 +370,7 @@ if st.button("Generate Chen Diagram"):
                 arrowtail="none"
             )
 
-            # Entities
+            # Entity positions
 
             diagram.node(
                 "E1",
@@ -375,7 +390,7 @@ if st.button("Generate Chen Diagram"):
                 height="0.65"
             )
 
-            # Relationship
+            # Relationship diamond
 
             diagram.node(
                 "R",
@@ -387,7 +402,7 @@ if st.button("Generate Chen Diagram"):
                 fillcolor="#263D50"
             )
 
-            # Cardinality connections
+            # Relationship connections and cardinality
 
             diagram.edge(
                 "E1",
@@ -432,10 +447,13 @@ if st.button("Generate Chen Diagram"):
                     node_id = f"{entity_id}_A{i}"
 
                     if attribute == primary_key:
+
                         label = (
                             f"<<U>{html.escape(attribute)}</U>>"
                         )
+
                     else:
+
                         label = html.escape(attribute)
 
                     diagram.node(
@@ -451,6 +469,8 @@ if st.button("Generate Chen Diagram"):
                         node_id
                     )
 
+            # Add attributes
+
             add_attributes(
                 "E1",
                 attributes_one_list,
@@ -465,9 +485,12 @@ if st.button("Generate Chen Diagram"):
                 7
             )
 
-            # Display diagram
+            # --------------------------------------------------
+            # DISPLAY DIAGRAM
+            # --------------------------------------------------
 
             st.divider()
+
             st.header("Generated Chen Diagram")
 
             st.graphviz_chart(
@@ -475,9 +498,21 @@ if st.button("Generate Chen Diagram"):
                 width="stretch"
             )
 
-            st.success(
-                "Chen diagram generated successfully."
-            )
+            # Custom success notification
+
+            st.markdown("""
+            <div style="
+                background-color: #172436;
+                color: #55D6BE;
+                border: 1px solid #55D6BE;
+                border-radius: 10px;
+                padding: 20px;
+                margin-top: 20px;
+                font-weight: 600;
+            ">
+                Chen diagram generated successfully.
+            </div>
+            """, unsafe_allow_html=True)
 
             # Relationship summary
 
